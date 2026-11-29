@@ -4,7 +4,7 @@ set indentation := "  "
 set default-list := true
 
 [script]
-update:
+update *dicts:
   const mod = '{{justfile_directory()}}' | path join scripts dict.nu
-  use $mod 'opencc update'
-  opencc update
+  use $mod *
+  dictionaries update {{dicts}}

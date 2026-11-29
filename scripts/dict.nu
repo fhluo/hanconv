@@ -93,3 +93,18 @@ export def 'pinyin update' [] {
     pinyin characters update ...$dirs
     pinyin phrases update ...$dirs
 }
+
+export def 'dictionaries update' [...names: string] {
+    mut names = $names
+    if (names | is-empty) {
+        $names = [opencc pinyin]
+    }
+
+    for name in $names {
+        match $name {
+            opencc => { opencc update }
+            pinyin => { pinyin update }
+            _ => { print -e $'unknown dictionary: ($name)' }
+        }
+    }
+}
