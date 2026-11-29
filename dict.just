@@ -5,5 +5,6 @@ set default-list := true
 
 [script]
 update:
-  use scripts/dict.nu 'opencc update'
+  const mod = '{{justfile_directory()}}' | path join scripts dict.nu
+  use $mod 'opencc update'
   opencc update
