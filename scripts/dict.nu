@@ -1,6 +1,19 @@
 export def 'opencc update' [
     --ref: string #Git reference
 ] {
+    let core = http https://api.github.com/rate_limit | get resources.core
+    if ($core.remaining == 0) {
+        let reset = (
+            $core.reset
+            | into datetime -f '%s'
+            | date to-timezone local
+            | format date '%Y-%m-%d %H:%M:%S'
+        )
+
+        print -e $'(ansi red)OpenCC dictionary update skipped: GitHub API rate limit exhausted; resets at ($reset)(ansi reset)'
+        return
+    }
+
     let dirs = [
         hanconv/data/opencc
         go/dict/data
