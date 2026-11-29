@@ -49,3 +49,47 @@ export def 'opencc update' [
         }
     }
 }
+
+def 'pinyin characters' [
+    --ref: string = 'master' #Git reference
+] {
+    $'https://raw.githubusercontent.com/mozillazg/pinyin-data/($ref)/pinyin.txt'
+}
+
+def 'pinyin phrases' [
+    --ref: string = 'master' #Git reference
+] {
+    $'https://raw.githubusercontent.com/mozillazg/phrase-pinyin-data/($ref)/large_pinyin.txt'
+}
+
+export def 'pinyin characters update' [
+    --ref: string = 'master' #Git reference
+    ...dirs: string
+] {
+    let url = pinyin characters --ref=$ref
+    for dir in $dirs {
+        let filename = $dir | path join characters.txt
+        http get $url | save -f $filename
+    }
+}
+
+export def 'pinyin phrases update' [
+    --ref: string = 'master' #Git reference
+    ...dirs: string
+] {
+    let url = pinyin phrases --ref=$ref
+    for dir in $dirs {
+        let filename = $dir | path join phrases.txt
+        http get $url | save -f $filename
+    }
+}
+
+export def 'pinyin update' [] {
+    let dirs = [
+        hanconv/data/pinyin
+    ]
+    mkdir ...$dirs
+
+    pinyin characters update ...$dirs
+    pinyin phrases update ...$dirs
+}
