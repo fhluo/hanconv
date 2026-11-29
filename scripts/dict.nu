@@ -2,7 +2,7 @@ export def 'opencc update' [
     --ref: string #Git reference
 ] {
     let core = http https://api.github.com/rate_limit | get resources.core
-    if ($core.remaining == 0) {
+    if $core.remaining == 0 {
         let reset = (
             $core.reset
             | into datetime -f '%s'
@@ -85,9 +85,7 @@ export def 'pinyin phrases update' [
 }
 
 export def 'pinyin update' [] {
-    let dirs = [
-        hanconv/data/pinyin
-    ]
+    let dirs = [hanconv/data/pinyin]
     mkdir ...$dirs
 
     pinyin characters update ...$dirs
