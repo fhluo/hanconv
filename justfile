@@ -1,6 +1,5 @@
 mod dict
 mod go
-mod tauri
 
 mod app 'app/justfile'
 mod cli 'cli/justfile'
