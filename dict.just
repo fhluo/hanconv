@@ -7,4 +7,4 @@ set default-list := true
 update *dicts:
   const mod = '{{justfile_directory()}}' | path join scripts dict.nu
   use $mod *
-  dictionaries update {{dicts}}
+  dict update {{dicts}}

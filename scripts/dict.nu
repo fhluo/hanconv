@@ -92,7 +92,7 @@ export def 'pinyin update' [] {
     pinyin phrases update ...$dirs
 }
 
-export def 'dictionaries update' [...names: string] {
+export def 'dict update' [...names: string] {
     mut names = $names
     if (names | is-empty) {
         $names = [opencc pinyin]
