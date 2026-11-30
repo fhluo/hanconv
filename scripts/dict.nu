@@ -51,19 +51,19 @@ export def 'opencc update' [
 }
 
 def 'pinyin characters' [
-    --ref: string = 'master' #Git reference
+    --ref: string = master #Git reference
 ] {
     $'https://raw.githubusercontent.com/mozillazg/pinyin-data/($ref)/pinyin.txt'
 }
 
 def 'pinyin phrases' [
-    --ref: string = 'master' #Git reference
+    --ref: string = master #Git reference
 ] {
     $'https://raw.githubusercontent.com/mozillazg/phrase-pinyin-data/($ref)/large_pinyin.txt'
 }
 
 export def 'pinyin characters update' [
-    --ref: string = 'master' #Git reference
+    --ref: string = master #Git reference
     ...dirs: string
 ] {
     let url = pinyin characters --ref=$ref
@@ -74,7 +74,7 @@ export def 'pinyin characters update' [
 }
 
 export def 'pinyin phrases update' [
-    --ref: string = 'master' #Git reference
+    --ref: string = master #Git reference
     ...dirs: string
 ] {
     let url = pinyin phrases --ref=$ref
