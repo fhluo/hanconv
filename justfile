@@ -1,4 +1,4 @@
-mod dict
+mod dict 'scripts/dict.just'
 mod go
 
 mod app 'app/justfile'
