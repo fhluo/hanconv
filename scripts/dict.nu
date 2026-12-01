@@ -94,7 +94,7 @@ export def 'pinyin update' [] {
 
 export def 'dict update' [...names: string] {
     mut names = $names
-    if (names | is-empty) {
+    if ($names | is-empty) {
         $names = [opencc pinyin]
     }
 
