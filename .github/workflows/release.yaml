@@ -30,11 +30,9 @@ jobs:
       - name: Build
         run: |
           just cli build
-          just app build
 
       - name: Release
         uses: softprops/action-gh-release@v3
         with:
           files: |
             target/release/hanconv.exe
-            target/release/hanconv-app.exe
