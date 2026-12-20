@@ -17,7 +17,7 @@ use crate::conversion::Conversion;
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::input::{InputEvent, Textarea, TextareaState};
 use gpui_kit::component::menu::AppMenuBar;
-use gpui_kit::component::{ActiveTheme, Root, Sizable, ThemeRegistry, TitleBar, gray_500};
+use gpui_kit::component::{ActiveTheme, Sizable, ThemeRegistry, TitleBar, gray_500};
 use gpui_kit::*;
 use icu_locale::Locale;
 use schemars::JsonSchema;
@@ -505,23 +505,16 @@ fn main() -> anyhow::Result<()> {
 
         let bounds = Bounds::centered(None, size(px(800.), px(600.)), cx);
 
-        cx.spawn(async move |cx| {
-            cx.open_window(
-                WindowOptions {
-                    titlebar: Some(TitleBar::title_bar_options()),
-                    window_bounds: Some(WindowBounds::Windowed(bounds)),
-                    ..Default::default()
-                },
-                |window, cx| {
-                    let view = cx.new(|cx| Hanconv::new(window, cx));
-
-                    cx.new(|cx| Root::new(view, window, cx))
-                },
-            )?;
-
-            Ok::<_, anyhow::Error>(())
-        })
-        .detach();
+        gpui_kit::open_window(
+            WindowOptions {
+                titlebar: Some(TitleBar::title_bar_options()),
+                window_bounds: Some(WindowBounds::Windowed(bounds)),
+                ..Default::default()
+            },
+            cx,
+            |window, cx| cx.new(|cx| Hanconv::new(window, cx)),
+        )
+        .detach_and_log_err(cx);
     });
 
     Ok(())
