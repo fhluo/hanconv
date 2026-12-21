@@ -37,9 +37,7 @@ export def 'opencc update' [
     )
     let total = $files | length
 
-    for item in ($files | enumerate) {
-        let i = $item.index
-        let file = $item.item
+    for {index: $i, item: $file} in ($files | enumerate) {
         let content = http get $file.download_url
 
         print $"(ansi cyan)[($i + 1)/($total)](ansi reset) Downloading (ansi yellow)($file.name)(ansi reset)"
