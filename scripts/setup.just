@@ -4,5 +4,10 @@ set indentation := "  "
 set default-list := true
 set fallback
 
+[script]
 cargo-xwin:
+  if (which cargo-xwin | is-not-empty) {
+    return
+  }
+
   cargo install --locked cargo-xwin@0.25.0
