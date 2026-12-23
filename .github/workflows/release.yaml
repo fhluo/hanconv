@@ -43,6 +43,9 @@ jobs:
       - name: Set up cargo-xwin
         run: just setup cargo-xwin
 
+      - name: Set up MSVC SDK
+        run: just setup msvc-sdk
+
       - name: Build
         run: |
           just cli build
