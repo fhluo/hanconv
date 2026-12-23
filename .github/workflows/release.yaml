@@ -40,9 +40,6 @@ jobs:
       - name: Set up Just
         uses: extractions/setup-just@v4
 
-      - name: Set up cargo-xwin
-        run: just setup cargo-xwin
-
       - name: Set up MSVC SDK
         run: just setup msvc-sdk
 
