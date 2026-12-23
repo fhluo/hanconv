@@ -11,3 +11,6 @@ cargo-xwin:
   }
 
   cargo install --locked cargo-xwin@0.25.0
+
+msvc-sdk: cargo-xwin
+  cargo xwin cache xwin --xwin-version 18 --xwin-arch x86_64,aarch64
