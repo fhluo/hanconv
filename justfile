@@ -1,4 +1,6 @@
+mod setup 'scripts/setup.just'
 mod dict 'scripts/dict.just'
+
 mod go
 
 mod app 'app/justfile'
