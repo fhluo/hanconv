@@ -45,10 +45,10 @@ jobs:
 
       - name: Build
         run: |
-          just cli build
+          just cli dist
 
       - name: Release
         uses: softprops/action-gh-release@v3
         with:
           files: |
-            target/release/hanconv.exe
+            target/dist/*
