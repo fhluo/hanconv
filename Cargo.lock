@@ -3085,7 +3085,7 @@ dependencies = [
 
 [[package]]
 name = "hanconv"
-version = "0.6.0"
+version = "0.6.1"
 dependencies = [
  "ahash",
  "serde",
@@ -3113,7 +3113,7 @@ dependencies = [
 
 [[package]]
 name = "hanconv-cli"
-version = "0.6.0"
+version = "0.6.1"
 dependencies = [
  "clap",
  "encoding_rs",
