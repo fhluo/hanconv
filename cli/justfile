@@ -4,11 +4,21 @@ set indentation := "  "
 set default-list := true
 set fallback
 
+xwin-cache := env("XWIN_CACHE_DIR", join(cache_directory(), "cargo-xwin"))
+msvc-sdk := env("CARGO_PORTABLE_MSVC_SDK", join(xwin-cache, "xwin"))
+
 run *args:
   cargo run {{args}}
 
-build:
-  cargo build --release
+build *args="--release":
+  cargo build {{args}}
+
+[doc("Cross-compile one target with cargo-portable")]
+[script]
+[env("CARGO_PORTABLE_MSVC_SDK", msvc-sdk)]
+[arg("target", long, help="Cargo target triple, optionally with a version suffix")]
+cross target *args="--release":
+  cargo portable build --package hanconv-cli {{args}} --target {{target}} --locked --audit
 
 package:
   cargo package
