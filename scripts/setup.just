@@ -4,12 +4,20 @@ set indentation := "  "
 set default-list := true
 
 [script]
-cargo-xwin:
+cargo-binstall:
+  if (which cargo-binstall | is-not-empty) {
+    return
+  }
+
+  cargo install --locked cargo-binstall@1.31.0
+
+[script]
+cargo-xwin: cargo-binstall
   if (which cargo-xwin | is-not-empty) {
     return
   }
 
-  cargo install --locked cargo-xwin@0.25.0
+  cargo binstall --locked cargo-xwin@0.25.0 --disable-strategies quick-install
 
 msvc-sdk: cargo-xwin
   cargo xwin cache xwin --xwin-version 18 --xwin-arch x86_64,aarch64
