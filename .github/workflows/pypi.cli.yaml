@@ -143,7 +143,7 @@ jobs:
           print $"OK: ($env.GITHUB_REF_NAME) -> version ($version)"
 
       - name: Set up uv
-        uses: astral-sh/setup-uv@v10.3.3
+        uses: astral-sh/setup-uv@v10.4.2
 
       - name: Publish to PyPI
         run: uv publish --trusted-publishing always dist/*
