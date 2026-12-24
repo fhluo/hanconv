@@ -24,6 +24,9 @@ jobs:
         with:
           rustflags: ""
 
+      - name: Set up Cargo Binstall
+        uses: cargo-bins/cargo-binstall@v1
+
       - name: Set up cargo-portable
         uses: messense/setup-cargo-portable@v1
         with:
