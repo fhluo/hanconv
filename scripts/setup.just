@@ -20,4 +20,4 @@ cargo-portable:
     return
   }
 
-  cargo install --locked cargo-portable@0.10.3
+  cargo install --locked cargo-portable@0.11.0
