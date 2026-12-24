@@ -1,3 +1,5 @@
+mod setup '../scripts/setup.just'
+
 set shell := ["nu", "-c"]
 set script-interpreter := ["nu"]
 set indentation := "  "
@@ -19,7 +21,7 @@ build *args="--release":
 [script]
 [env("CARGO_PORTABLE_MSVC_SDK", msvc-sdk)]
 [arg("target", long, help="Cargo target triple, optionally with a version suffix")]
-cross target *args="--release":
+cross target *args="--release": setup::cargo-portable
   cargo portable build --package hanconv-cli {{args}} --target {{target}} --locked --audit
 
 package:

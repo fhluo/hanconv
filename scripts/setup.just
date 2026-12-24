@@ -13,3 +13,11 @@ cargo-xwin:
 
 msvc-sdk: cargo-xwin
   cargo xwin cache xwin --xwin-version 18 --xwin-arch x86_64,aarch64
+
+[script]
+cargo-portable:
+  if (which cargo-portable | is-not-empty) {
+    return
+  }
+
+  cargo install --locked cargo-portable@0.10.3
