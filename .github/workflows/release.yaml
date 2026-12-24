@@ -27,7 +27,7 @@ jobs:
       - name: Set up Cargo Binstall
         uses: cargo-bins/cargo-binstall@v1.31.0
 
-      - name: Set up cargo-portable
+      - name: Set up Cargo Portable
         uses: messense/setup-cargo-portable@v1
         with:
           version: "0.11.0"
