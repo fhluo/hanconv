@@ -41,9 +41,9 @@ targets := [
   "aarch64-pc-windows-msvc"
 ]
 
-[working-directory: '../target']
+[working-directory: '..']
 clean-dist:
-  rm -rf dist
+  rm -rf target/dist
 
 [doc("Cross-compile and package release targets into target/dist")]
 [arg("targets", long, help="Cargo target triples, optionally with a version suffix; defaults to all release targets")]
